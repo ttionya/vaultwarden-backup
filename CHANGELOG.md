@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.27.4 (20261215)
+
+### Feature
+
+- Update Dockerfile base image to `rclone/rclone:1.76.1`
+
+<br>
+
+
+
 ## v1.27.3 (20261112)
 
 ### Feature
