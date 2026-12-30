@@ -62,6 +62,8 @@ docker run --rm -it \
 
 **We recommend setting the remote name to `BitwardenBackup`, otherwise you need to specify the environment variable `RCLONE_REMOTE_NAME` as the remote name you set.**
 
+> **Note:** The Rclone configuration file is stored at `/config/rclone/rclone.conf` inside the container. If you mount an existing config file instead of creating it with `rclone config`, mount it at `/config/rclone/rclone.conf` (or mount its parent directory at `/config/rclone/`). Mounting it directly at `/config/rclone.conf` will not be found.
+
 After setting, check the configuration content by the following command.
 
 ```shell
