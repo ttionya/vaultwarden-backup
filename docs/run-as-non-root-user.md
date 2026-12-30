@@ -4,6 +4,8 @@ By default, the container runs the backup script as the root user. If you wish t
 
 You can use the built-in non-root user and group, named `backuptool`, with the UID and GID of `1100`.
 
+> **Note:** Only the built-in `backuptool` user (UID/GID `1100`) is supported for non-root operation. Setting an arbitrary `user: UID:GID` in Compose is not supported yet; use `root` or `backuptool:backuptool`. See [#144](https://github.com/ttionya/vaultwarden-backup/issues/144).
+
 <br>
 
 
