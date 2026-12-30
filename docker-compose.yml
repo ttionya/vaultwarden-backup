@@ -43,6 +43,7 @@ services:
     #   TIMEZONE: 'UTC'
     volumes:
       - vaultwarden-data:/bitwarden/data/
+      # Rclone config is read from /config/rclone/rclone.conf inside the container.
       - vaultwarden-rclone-data:/config/
     #   - /path/to/env:/.env
 
