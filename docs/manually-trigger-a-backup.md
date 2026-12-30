@@ -34,5 +34,5 @@ The only difference is that the environment variable `CRON` does not work becaus
 
 ## IMPORTANT
 
-**Manually triggering a backup only verifies that the environment variables are configured correctly, not that CRON is working properly. This is the [issue](https://github.com/ttionya/vaultwarden-backup/issues/53) that CRON may not work properly on ARM devices.**
+**Manually triggering a backup only verifies that the environment variables are configured correctly, not that CRON is working properly. This is the [issue](https://github.com/ttionya/vaultwarden-backup/issues/53) that CRON may not work properly on ARM devices; see [CRON not working on ARM devices](arm-cron-troubleshooting.md) for causes and fixes.**
 
