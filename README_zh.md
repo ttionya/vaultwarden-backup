@@ -393,7 +393,7 @@ Default: `%Y%m%d`
 
 我们提供了在备份完成、开始、成功、失败时发送通知的功能。
 
-**搭配 [healthcheck.io](https://healthchecks.io/) 地址或者其他类似的 cron 监控地址是一个不错的选择，这也是我们推荐的。** 对于一些更复杂的通知场景，你可以使用 `_CURL_OPTIONS` 后缀的环境变量来设置 curl 选项。比如你可以添加请求头，改变请求方法等。
+**搭配 [healthcheck.io](https://healthchecks.io/) 地址或者其他类似的 cron 监控地址（例如 [Heartbell](https://heartbell.dev/)）是一个不错的选择，这也是我们推荐的。** 对于一些更复杂的通知场景，你可以使用 `_CURL_OPTIONS` 后缀的环境变量来设置 curl 选项。比如你可以添加请求头，改变请求方法等。
 
 对于不同的通知场景，**备份工具提供了 `%{subject}` 和 `%{content}` 占位符用于替换实际的标题和内容**，你可以在以下环境变量中随意使用它们。请注意，标题和内容可能包含空格。对于包含 `_CURL_OPTIONS` 的四个环境变量，将直接替换占位符，保留空格。对于其他 `PING_URL` 环境变量，空格将被替换为 `+`，以符合 URL 规则。
 
@@ -407,6 +407,18 @@ Default: `%Y%m%d`
 | PING_URL_WHEN_SUCCESS_CURL_OPTIONS |             |  | 与 `PING_URL_WHEN_SUCCESS` 搭配使用的 curl 选项 |
 | PING_URL_WHEN_FAILURE              | 失败          | `failure` | 备份失败后发送请求的地址                            |
 | PING_URL_WHEN_FAILURE_CURL_OPTIONS |             |  | 与 `PING_URL_WHEN_FAILURE` 搭配使用的 curl 选项 |
+
+对于使用 Healthchecks.io 风格 ping 地址的服务，可以分别上报开始、成功和失败，这样备份卡住或失败时也会收到告警：
+
+```shell
+docker run -d \
+  -e PING_URL_WHEN_START='https://hc-ping.com/<uuid>/start' \
+  -e PING_URL_WHEN_SUCCESS='https://hc-ping.com/<uuid>' \
+  -e PING_URL_WHEN_FAILURE='https://hc-ping.com/<uuid>/fail' \
+  ttionya/vaultwarden-backup:latest
+```
+
+请妥善保管 ping 地址：任何知道该 UUID 的人都可以向你的检查发送 ping。
 
 <br>
 
