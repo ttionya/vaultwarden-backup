@@ -396,7 +396,7 @@ Default: `${DATA_DIR}/sends`
 
 We provide functionality to send notifications when the backup is completed, started, successful, or failed.
 
-**Using a [healthcheck.io](https://healthchecks.io/) address or other similar cron monitoring addresses is a good choice, and it is also recommended.** For more complex notification scenarios, you can use environment variables with the `_CURL_OPTIONS` suffix to set curl options. For example, you can add request headers, change the request method, etc.
+**Using a [healthcheck.io](https://healthchecks.io/) address or other similar cron monitoring addresses (such as [Heartbell](https://heartbell.dev/)) is a good choice, and it is also recommended.** For more complex notification scenarios, you can use environment variables with the `_CURL_OPTIONS` suffix to set curl options. For example, you can add request headers, change the request method, etc.
 
 For different notification scenarios, **the backup tool provides `%{subject}` and `%{content}` placeholders to replace the actual title and content**. You can use them in the following environment variables. Note that the title and content may contain spaces. For the four environment variables containing `_CURL_OPTIONS`, the placeholders will be directly replaced, retaining spaces. For other `PING_URL` environment variables, spaces will be replaced with `+` to comply with URL rules.
 
@@ -410,6 +410,18 @@ For different notification scenarios, **the backup tool provides `%{subject}` an
 | PING_URL_WHEN_SUCCESS_CURL_OPTIONS |             |  | Curl options used with `PING_URL_WHEN_SUCCESS`                       |
 | PING_URL_WHEN_FAILURE              | failure          | `failure` | The URL to which the request is sent after the backup fails.         |
 | PING_URL_WHEN_FAILURE_CURL_OPTIONS |             |  | Curl options used with `PING_URL_WHEN_FAILURE`                       |
+
+For services with Healthchecks.io-style ping URLs, you can report start, success and failure separately, so the monitor also alerts when a backup hangs or fails:
+
+```shell
+docker run -d \
+  -e PING_URL_WHEN_START='https://hc-ping.com/<uuid>/start' \
+  -e PING_URL_WHEN_SUCCESS='https://hc-ping.com/<uuid>' \
+  -e PING_URL_WHEN_FAILURE='https://hc-ping.com/<uuid>/fail' \
+  ttionya/vaultwarden-backup:latest
+```
+
+Keep the ping URL private: anyone who knows the UUID can send pings to your check.
 
 <br>
 
